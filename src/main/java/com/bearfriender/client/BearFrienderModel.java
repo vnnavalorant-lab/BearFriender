@@ -33,7 +33,7 @@ public class BearFrienderModel extends GeoModel<BearFrienderEntity> {
         return ANIMATION;
     }
 
-    /** Faz a cabeça acompanhar para onde a entidade está olhando (somado à animação). */
+    /** Faz a cabeça acompanhar para onde a entidade está olhando (valor absoluto, sem acumular). */
     @Override
     public void setCustomAnimations(BearFrienderEntity animatable, long instanceId, AnimationState<BearFrienderEntity> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
@@ -41,8 +41,8 @@ public class BearFrienderModel extends GeoModel<BearFrienderEntity> {
         CoreGeoBone head = getAnimationProcessor().getBone("head");
         EntityModelData data = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
         if (head != null && data != null) {
-            head.setRotX(head.getRotX() + data.headPitch() * Mth.DEG_TO_RAD);
-            head.setRotY(head.getRotY() + data.netHeadYaw() * Mth.DEG_TO_RAD);
+            head.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
+            head.setRotY(data.netHeadYaw() * Mth.DEG_TO_RAD);
         }
     }
 }
